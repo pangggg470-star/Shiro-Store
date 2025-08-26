@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝙎𝙃𝙄𝙍𝙊 𝙎𝙏𝙊𝙍𝙀 | 𝙋𝙧𝙚𝙢𝙞𝙪𝙢 𝙂𝙖𝙢𝙞𝙣𝙜 𝘼𝙘𝙘𝙤𝙪𝙣𝙩𝙨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4CAF50; /* Green */
+            --primary-dark-color: #388E3C;
+            --secondary-color: #212121; /* Dark Gray */
+            --text-color: #E0E0E0; /* Light Gray */
+            --bg-color: #121212; /* Dark Background */
+            --card-bg-color: #1E1E1E;
+            --border-color: #333;
+            --link-color: #8BC34A;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: background-color 0.3s ease;
+        }
+
+        .header {
+            background-color: var(--card-bg-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        .header .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-menu .credit-display {
+            display: flex;
+            align-items: center;
+            background-color: var(--primary-dark-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            color: white;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        .user-menu .credit-display i {
+            margin-right: 8px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover {
+            background-color: var(--primary-dark-color);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #2e7d32 0%, #1a5e1e 100%);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: white;
+            animation: scaleIn 0.5s ease-out;
+        }
+        .hero-banner h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        .hero-banner p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+        .hero-banner .btn {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            padding: 14px 30px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+        .card h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+        .card p {
+            color: #BDBDBD;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 101;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card-bg-color);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.4s ease-out;
+            border: 1px solid var(--border-color);
+        }
+        .modal-content h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .modal-content .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-content .close-button:hover {
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #333;
+            color: white;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .toggle-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .toggle-link:hover {
+            color: var(--primary-color);
+        }
+
+        .product-detail-container {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            background-color: var(--card-bg-color);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        .product-detail-container.active {
+            display: flex;
+        }
+
+        .product-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .product-image-section {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .product-image-section img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-info-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-info-section h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .product-info-section .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .product-info-section .description {
+            font-size: 1rem;
+            color: #BDBDBD;
+            margin-bottom: 2rem;
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
+        .product-info-section .buy-button {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        .history-box, .profile-box {
+            background-color: var(--card-bg-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+            margin-top: 3rem;
+            border: 1px solid var(--border-color);
+        }
+        .history-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .history-box li {
+            background-color: #252525;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+        }
+        .history-box li:hover {
+            transform: translateX(5px);
+        }
+
+        .history-box li span {
+            color: #9E9E9E;
+        }
+
+        .topup-card {
+            background-color: #2e2e2e;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+        .topup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--primary-color);
+        }
+        .topup-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        .topup-card p {
+            font-size: 1rem;
+            color: #9E9E9E;
+        }
+        
+        .contact-info {
+            background-color: var(--card-bg-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+        .contact-info h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .contact-info a {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Banner Animations */
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Product Slider */
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider-item {
+            min-width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .slider-item img {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        .slider-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        .slider-dots {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .dot {
+            height: 10px;
+            width: 10px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+            cursor: pointer;
+        }
+        .dot.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .nav {
+                margin-top: 1rem;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav a {
+                margin: 5px 10px;
+            }
+            .user-menu {
+                margin-top: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero-banner h1 {
+                font-size: 2.5rem;
+            }
+            .product-content {
+                flex-direction: column;
+            }
+            .product-info-section h1 {
+                font-size: 2rem;
+            }
+            .product-info-section .price {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="#" class="logo" onclick="showPage('home')">SHIRO STORE</a>
+        <div class="nav">
+            <a href="#" onclick="showPage('home')">หน้าหลัก</a>
+            <a href="#" onclick="showPage('topup')">เติมเครดิต</a>
+            <a href="#" onclick="showPage('history')">ประวัติการสั่งซื้อ</a>
+            <a href="#" onclick="showPage('contact')">ช่องทางการติดต่อ</a>
+        </div>
+        <div class="user-menu" id="user-menu">
+            <div class="credit-display" id="credit-display" style="display:none;">
+                <i class="fas fa-coins"></i> <span id="credit-value">0</span>
+            </div>
+            <div class="auth-buttons" id="auth-buttons">
+                <a href="#" class="btn" onclick="openModal('login')">เข้าสู่ระบบ</a>
+                <a href="#" class="btn" onclick="openModal('register')">สมัครสมาชิก</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-page" class="container">
+        <div class="hero-banner">
+            <h1>𝙎𝙃𝙄𝙍𝙊 𝙎𝙏𝙊𝙍𝙀</h1>
+            <p>แหล่งรวมไอดีสุดเทพที่หลายคนตามหา</p>
+            <a href="#products" class="btn">สำรวจสินค้า</a>
+        </div>
+
+        <h2 class="section-title">สินค้าแนะนำ</h2>
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slider-item">
+                    <img src="atsss/images.jpg" alt="Glow a garden">
+                    <div class="slider-caption">
+                        <h3>𝗚𝗹𝗼𝘄 𝗮 𝗴𝗮𝗿𝗱𝗲𝗻</h3>
+                        <p>ID เทพๆสัตว์หายาก</p>
+                    </div>
+                </div>
+                <div class="slider-item">
+                    <img src="atsss/maxresdefault.jpg" alt="All star x">
+                    <div class="slider-caption">
+                        <h3>𝗔𝗹𝗹 𝘀𝘁𝗮𝗿 𝘅</h3>
+                        <p>ตัวละครลับ บัฟ 0.2</p>
+                    </div>
+                </div>
+                <div class="slider-item">
+                    <img src="atsss/Screenshot 2025-08-26 160532.png" alt="Blue lock Rivals">
+                    <div class="slider-caption">
+                        <h3>𝗕𝗹𝘂𝗲 𝗹𝗼𝗰𝗸 𝗥𝗶𝘃𝗮𝗹𝘀</h3>
+                        <p>ID ไก่ตัว Master</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots"></div>
+        
+        <h2 class="section-title" id="products">สินค้าทั้งหมด</h2>
+        <div class="card-grid">
+            <div class="card" onclick="showProduct('Glow a garden')">
+                <img src="atsss/images.jpg" alt="Glow a garden" style="max-width: 100px; margin-bottom: 1rem; border-radius: 10px;">
+                <h3>𝗚𝗹𝗼𝘄 𝗮 𝗴𝗮𝗿𝗱𝗲𝗻</h3>
+                <p>ID สัตว์เลี้ยงรอเจ้าของ</p>
+                <span class="btn">ดูสินค้า</span>
+            </div>
+            
+            <div class="card" onclick="showProduct('All star x')">
+                <img src="atsss/maxresdefault.jpg" alt="All star x" style="max-width: 100px; margin-bottom: 1rem; border-radius: 10px;">
+                <h3>𝗔𝗹𝗹 𝘀𝘁𝗮𝗿 𝘅</h3>
+                <p>Trait Allstar 0.2 ตึงๆ</p>
+                <span class="btn">ดูสินค้า</span>
+            </div>
+
+            <div class="card" onclick="showProduct('Blue lock Rivals')">
+                <img src="atsss/Screenshot 2025-08-26 160532.png" alt="Blue lock Rivals" style="max-width: 100px; margin-bottom: 1rem; border-radius: 10px;">
+                <h3>𝗕𝗹𝘂𝗲 𝗹𝗼𝗰𝗸 𝗥𝗶𝘃𝗮𝗹𝘀</h3>
+                <p>ไก่ Loki สุดเทพ</p>
+                <span class="btn">ดูสินค้า</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-detail-page" class="container product-detail-container" style="display:none;">
+        <button class="btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> กลับหน้าหลัก</button>
+        <div class="product-content">
+            <div class="product-image-section">
+                <img id="product-image" src="" alt="รูปภาพสินค้า">
+            </div>
+            <div class="product-info-section">
+                <div>
+                    <h1 id="product-title"></h1>
+                    <p id="product-description" class="description"></p>
+                    <div id="product-price" class="price"></div>
+                </div>
+                <button class="btn" id="buy-product-btn"><i class="fas fa-shopping-cart"></i> ซื้อสินค้า</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="history-page" class="container history-box" style="display:none;">
+        <h2 class="section-title">ประวัติการสั่งซื้อ</h2>
+        <ul id="history-list"></ul>
+    </div>
+
+    <div id="topup-page" class="container" style="display:none;">
+        <h2 class="section-title">หน้าเติมเครดิต</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #9E9E9E;">กดปุ่มด้านล่างเพื่อเติมเครดิตผ่านลิงก์ซองของขวัญทรูมันนี่</p>
+        <div style="text-align:center;">
+            <button class="btn" onclick="openModal('topup')"><i class="fas fa-wallet"></i> เติมเครดิต</button>
+        </div>
+    </div>
+    
+    <div id="contact-page" class="container" style="display:none;">
+        <h2 class="section-title">ติดต่อเรา</h2>
+        <div class="contact-info">
+            <i class="fas fa-headset" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <p>หากมีข้อสงสัยหรือต้องการความช่วยเหลือเพิ่มเติม สามารถติดต่อเราได้ที่:</p>
+            <p><strong>Discord:</strong> <a href="https://discord.gg/v9z76srm" target="_blank">https://discord.gg/v9z76srm</a></p>
+            <p><strong>Facebook:</strong> <a href="#" target="_blank">Shadow Shop</a></p>
+            <p><strong>Line:</strong> <a href="#" target="_blank">ยังไม่มีช่องทางติดต่อ -</a></p>
+        </div>
+    </div>
+    
+    <div id="profile-page" class="container profile-box" style="display:none;">
+        <h2 class="section-title">ข้อมูลโปรไฟล์</h2>
+        <p><strong>ชื่อผู้ใช้:</strong> <span id="profile-username"></span></p>
+        <p><strong>ยอดเครดิต:</strong> <span id="profile-credit"></span></p>
+        <button class="btn" onclick="logout()">ออกจากระบบ</button>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('login')">&times;</span>
+            <h2>เข้าสู่ระบบ</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="log-username">ชื่อผู้ใช้:</label>
+                    <input type="text" id="log-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="log-password">รหัสผ่าน:</label>
+                    <input type="password" id="log-password" name="password" required>
+                </div>
+                <button type="submit" class="btn">เข้าสู่ระบบ</button>
+                <a href="#" class="toggle-link" onclick="openModal('register')">ยังไม่มีบัญชี? สมัครสมาชิก</a>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('register')">&times;</span>
+            <h2>สมัครสมาชิก</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-username">ชื่อผู้ใช้:</label>
+                    <input type="text" id="reg-username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">รหัสผ่าน:</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                <button type="submit" class="btn">สมัครสมาชิก</button>
+                <a href="#" class="toggle-link" onclick="openModal('login')">มีบัญชีอยู่แล้ว? เข้าสู่ระบบ</a>
+            </form>
+        </div>
+    </div>
+    
+    <div id="topup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('topup')">&times;</span>
+            <h2>เติมเครดิต</h2>
+            <p style="text-align: center; color: #BDBDBD;">วางลิงก์ซองของขวัญ TrueMoney Wallet ของคุณที่นี่</p>
+            <form id="topup-form">
+                <div class="form-group">
+                    <label for="topup-link">ลิงก์ซองของขวัญ:</label>
+                    <input type="text" id="topup-link" name="topupLink" placeholder="ตัวอย่าง: https://gift.truemoney.com/campaign/?v=..." required>
+                </div>
+                <button type="submit" class="btn">ยืนยันการเติมเงิน</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const products = {
+            'Glow a garden': {
+                price: 100,
+                image: 'http://googleusercontent.com/image_generation_content/0',
+                description: `ID สุดตึงสำหรับนักสะสม มีของแรร์มากมายที่คุณต้องการ\n\n- ของในเกม:\n- ดาบหายาก\n- ผลปีศาจแสง\n- เกราะระดับตำนาน\n\nภาพรวมของไอดี:\nไอดีนี้มีการฟาร์มมาอย่างดีเหมาะสำหรับผู้เล่นที่ต้องการเริ่มเล่นเกมแบบก้าวกระโดดไม่ต้องเสียเวลาฟาร์มของเอง`,
+                account: {
+                    username: "glow_user_123",
+                    password: "glow_password_456"
+                }
+            },
+            'All star x': {
+                price: 200,
+                image: 'http://googleusercontent.com/file_content/2',
+                description: `ไอเทมสุดพิเศษสำหรับแมพนี้ ที่จะทำให้ตัวละครของคุณแข็งแกร่งขึ้นอย่างก้าวกระโดด!\n\n- ของในเกม:\n- ตัวละครหายากระดับ SSS\n- อาวุธระดับเทพ\n- ไอเทมเพิ่ม EXP\n\nภาพรวมของไอเทม:\nไอเทมนี้เหมาะสำหรับผู้เล่นที่ต้องการพัฒนาตัวละครให้เร็วขึ้นและเหนือกว่าผู้เล่นทั่วไป`,
+                account: {
+                    username: "allstar_user_456",
+                    password: "allstar_password_789"
+                }
+            },
+            'Blue lock Rivals': {
+                price: 150,
+                image: 'http://googleusercontent.com/file_content/3',
+                description: `ของใช้และตัวละครในเกมที่คุณไม่ควรพลาด!\n\n- ของในเกม:\n- ตัวละคร Isagi Yoichi (ลิมิเต็ด)\n- ชุดฟุตบอลระดับตำนาน\n- บูสเตอร์เพิ่มความสามารถ\n\nภาพรวมของแพ็คเกจ:\nชุดนี้เหมาะสำหรับแฟนๆ Blue Lock ที่ต้องการตัวละครสุดพิเศษและของใช้ที่จะช่วยให้เล่นเกมได้อย่างสนุกสนานยิ่งขึ้น`,
+                account: {
+                    username: "bluelock_user_789",
+                    password: "bluelock_password_123"
+                }
+            }
+        };
+        const pages = document.querySelectorAll('.container');
+        const modals = document.querySelectorAll('.modal');
+        const userMenu = document.getElementById('user-menu');
+        const authButtons = document.getElementById('auth-buttons');
+        const creditDisplay = document.getElementById('credit-display');
+
+        // Functions for page and modal management (unchanged from original code)
+        function showPage(pageId) {
+            pages.forEach(page => page.style.display = 'none');
+            const pageToShow = document.getElementById(pageId + '-page');
+            if (pageToShow) {
+                pageToShow.style.display = 'block';
+                if (pageId === 'history') {
+                    renderHistory();
+                } else if (pageId === 'profile') {
+                    renderProfile();
+                }
+            }
+        }
+
+        function openModal(modalId) {
+            closeAllModals();
+            const modal = document.getElementById(modalId + '-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId + '-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function closeAllModals() {
+            modals.forEach(modal => modal.style.display = 'none');
+        }
+
+        function showProduct(productName) {
+            const product = products[productName];
+            if (!product) return;
+
+            document.getElementById('product-title').textContent = productName;
+            document.getElementById('product-image').src = product.image;
+            document.getElementById('product-image').alt = `รูปภาพสินค้า ${productName}`;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('product-price').textContent = `ราคา: ${product.price} เครดิต`;
+            
+            document.getElementById('buy-product-btn').onclick = () => buyProduct(productName);
+            
+            showPage('product-detail');
+        }
+
+        function goBack() {
+            showPage('home');
+        }
+
+        function buyProduct(productName) {
+            const product = products[productName];
+            let currentCredit = parseInt(localStorage.getItem('userCredit')) || 0;
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                alert('กรุณาเข้าสู่ระบบก่อนทำการซื้อสินค้า');
+                openModal('login');
+                return;
+            }
+
+            if (confirm(`คุณต้องการซื้อ "${productName}" ในราคา ${product.price} เครดิตใช่หรือไม่?`)) {
+                if (currentCredit >= product.price) {
+                    currentCredit -= product.price;
+                    localStorage.setItem('userCredit', currentCredit);
+
+                    let purchaseHistory = JSON.parse(localStorage.getItem('purchaseHistory')) || [];
+                    const newPurchase = {
+                        name: productName,
+                        price: product.price,
+                        date: new Date().toLocaleString(),
+                        account: product.account
+                    };
+                    purchaseHistory.unshift(newPurchase);
+                    localStorage.setItem('purchaseHistory', JSON.stringify(purchaseHistory));
+                    alert(`การสั่งซื้อสำเร็จ! ยอดเครดิตคงเหลือ: ${currentCredit} เครดิต\n\nข้อมูลไอดีของคุณ:\nชื่อผู้ใช้: ${product.account.username}\nรหัสผ่าน: ${product.account.password}`);
+                    
+                    updateCreditDisplay();
+                    showPage('home');
+                } else {
+                    alert('เครดิตของคุณไม่เพียงพอ! กรุณาเติมเครดิตก่อน');
+                    showPage('topup');
+                }
+            }
+        }
+
+        function updateCreditDisplay() {
+            const creditValue = localStorage.getItem('userCredit') || 0;
+            document.getElementById('credit-value').textContent = creditValue;
+            document.getElementById('profile-credit').textContent = `${creditValue} เครดิต`;
+        }
+        
+        function renderHistory() {
+            const historyList = document.getElementById('history-list');
+            historyList.innerHTML = '';
+            const purchaseHistory = JSON.parse(localStorage.getItem('purchaseHistory')) || [];
+
+            if (purchaseHistory.length === 0) {
+                historyList.innerHTML = '<li style="justify-content:center;">ยังไม่มีประวัติการสั่งซื้อ</li>';
+                return;
+            }
+
+            purchaseHistory.forEach(purchase => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div><strong>${purchase.name}</strong><br><small>${purchase.date}</small></div>
+                    <span>ใช้ไป ${purchase.price} เครดิต</span>
+                `;
+                historyList.appendChild(li);
+            });
+        }
+        
+        function processTopupLink() {
+            const topupLink = document.getElementById('topup-link').value;
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (!isLoggedIn) {
+                alert('กรุณาเข้าสู่ระบบก่อนทำการเติมเครดิต');
+                closeModal('topup');
+                openModal('login');
+                return;
+            }
+
+            // In a real-world scenario, you would call an API to validate the link.
+            // Here, we simulate the process.
+            if (topupLink.includes('https://gift.truemoney.com/campaign/?v=')) {
+                const minCredit = 1;
+                const maxCredit = 500;
+                const addedCredit = Math.floor(Math.random() * (maxCredit - minCredit + 1)) + minCredit;
+
+                let currentCredit = parseInt(localStorage.getItem('userCredit')) || 0;
+                currentCredit += addedCredit;
+                localStorage.setItem('userCredit', currentCredit);
+                
+                alert(`เติมเครดิตสำเร็จ! ได้รับ ${addedCredit} เครดิต ยอดรวมตอนนี้คือ ${currentCredit} เครดิต`);
+                
+                updateCreditDisplay();
+                closeModal('topup');
+                document.getElementById('topup-link').value = '';
+            } else {
+                alert('ลิงก์ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
+            }
+        }
+
+        function renderProfile() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                document.getElementById('profile-username').textContent = user;
+            }
+            updateCreditDisplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+            updateAuthButtons();
+
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = e.target.elements['reg-username'].value;
+                const password = e.target.elements['reg-password'].value;
+                
+                const registeredUser = JSON.parse(localStorage.getItem('registeredUser'));
+                if (registeredUser) {
+                    alert('มีบัญชีลงทะเบียนอยู่แล้ว กรุณาเข้าสู่ระบบแทน');
+                    return;
+                }
+
+                const user = { username, password };
+                localStorage.setItem('registeredUser', JSON.stringify(user));
+                alert('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ');
+                openModal('login');
+                e.target.reset();
+            });
+
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = e.target.elements['log-username'].value;
+                const password = e.target.elements['log-password'].value;
+                const registeredUser = JSON.parse(localStorage.getItem('registeredUser'));
+                if (registeredUser && registeredUser.username === username && registeredUser.password === password) {
+                    alert('เข้าสู่ระบบสำเร็จ!');
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('currentUser', username);
+                    closeAllModals();
+                    updateAuthButtons();
+                    showPage('home');
+                } else {
+                    alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+                }
+            });
+            document.getElementById('topup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                processTopupLink();
+            });
+            
+            // New slider JavaScript
+            let slideIndex = 0;
+            const slides = document.querySelector('.slider');
+            const items = document.querySelectorAll('.slider-item');
+            const dotsContainer = document.querySelector('.slider-dots');
+
+            items.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                dotsContainer.appendChild(dot);
+                dot.addEventListener('click', () => {
+                    showSlides(i);
+                });
+            });
+
+            const dots = document.querySelectorAll('.dot');
+            
+            function showSlides(n) {
+                slides.style.transform = `translateX(-${n * 100}%)`;
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[n].classList.add('active');
+                slideIndex = n;
+            }
+
+            function nextSlide() {
+                slideIndex = (slideIndex + 1) % items.length;
+                showSlides(slideIndex);
+            }
+
+            // Automatic sliding
+            setInterval(nextSlide, 5000);
+
+            showSlides(slideIndex);
+
+        });
+
+        function updateAuthButtons() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (isLoggedIn) {
+                authButtons.innerHTML = `<a href="#" class="btn" onclick="showPage('profile')">โปรไฟล์</a>`;
+                creditDisplay.style.display = 'flex';
+                updateCreditDisplay();
+            } else {
+                authButtons.innerHTML = `<a href="#" class="btn" onclick="openModal('login')">เข้าสู่ระบบ</a><a href="#" class="btn" onclick="openModal('register')">สมัครสมาชิก</a>`;
+                creditDisplay.style.display = 'none';
+            }
+        }
+        
+        function logout() {
+            if (confirm('คุณแน่ใจหรือไม่ว่าต้องการออกจากระบบ?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('userCredit');
+                localStorage.removeItem('purchaseHistory');
+                updateAuthButtons();
+                alert('ออกจากระบบสำเร็จ');
+                showPage('home');
+            }
+        }
+    </script>
+</body>
+</html>
